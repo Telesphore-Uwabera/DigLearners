@@ -32,6 +32,12 @@ DigLearners is a web-based platform that enhances foundational digital literacy 
 - **CSS3**: Modern styling with gradients, animations, and responsive design
 - **PWA**: Progressive Web App capabilities for offline functionality
 
+### Admin Panel
+- **Separate React Application**: Standalone admin interface
+- **Port 3001**: Runs independently from main frontend
+- **Admin-Only Access**: Requires `admin` role authentication
+- **Same Backend API**: Connects to the same backend as main frontend
+
 ### Backend
 - **Node.js**: JavaScript runtime for server-side development
 - **Express.js**: Web framework for RESTful API development
@@ -40,6 +46,8 @@ DigLearners is a web-based platform that enhances foundational digital literacy 
 - **JWT**: JSON Web Tokens for secure authentication
 - **bcrypt**: Password hashing and security
 - **Render**: Managed hosting for backend, frontend, and PostgreSQL
+
+**Note:** The backend remains the same and serves both the main frontend and admin panel.
 
 ### Development Tools
 - **ESLint**: Code linting and style enforcement
@@ -113,15 +121,22 @@ frontend/
    npm install
    cd backend && npm install && cd ..
    cd frontend && npm install && cd ..
+   cd admin && npm install && cd ..
+   ```
+   
+   Or use the convenience script:
+   ```bash
+   npm run install:all
    ```
 
 3. **Start development servers**
    ```bash
    npm run dev:backend   # runs nodemon on port 5000
    npm run dev:frontend  # runs Vite on port 3000
+   npm run dev:admin     # runs admin panel on port 3001
    ```
 
-Backend runs on <http://localhost:5000>, frontend on <http://localhost:3000>.  
+Backend runs on <http://localhost:5000>, frontend on <http://localhost:3000>, admin panel on <http://localhost:3001>.  
 Ensure `backend/.env` points to your Render/Postgres instance (see Environment Variables section).
 
 ### Seed / Demo Access
@@ -212,7 +227,17 @@ The platform implements the Entity-Relationship Diagram (ERD) with the following
 - Grade-based content targeting
 
 ### Admin Interface
-Admin UI has been removed. Admin capabilities (user/content management, analytics, settings) are now accessible within the Teacher dashboard for users with the `admin` role.
+Admin interface is now a **separate application** located in the `admin/` folder. It runs independently on port 3001 and provides:
+- User Management
+- Content Management
+- Analytics Dashboard
+- Reports Generation
+- System Settings
+
+To access the admin panel:
+1. Navigate to `http://localhost:3001`
+2. Login with admin credentials (requires `admin` role)
+3. See `admin/README.md` and `admin/QUICK_START.md` for details
 
 ## PWA Features
 
@@ -542,6 +567,28 @@ For support and questions:
   - 7-Day Streak
   - Perfect Score (100%)
 
+## 🔑 Login Credentials
+
+### Admin Account
+- **Email:** `telesphore91073@gmail.com`
+- **Password:** `91073@Tecy`
+- **Role:** Admin
+- **Access:** Admin Panel (http://localhost:3001/login) or Teacher Dashboard with admin privileges
+
+### Teacher Account
+- **Email:** `uwaberatelesphore@gmail.com`
+- **Password:** `91073@Tecy`
+- **Role:** Teacher
+- **Access:** Teacher Dashboard (http://localhost:3000/login)
+
+### Student Account
+- **Email:** `t.uwabera@alustudent.com`
+- **Password:** `91073@Tecy`
+- **Registration Code:** `HVS3MV`
+- **Role:** Learner
+- **Access:** Student Dashboard (http://localhost:3000/login?type=student)
+- **Note:** Students can login using either email/password OR registration code
+
 ## How to Run the Project
 
 ### Prerequisites
@@ -621,10 +668,26 @@ Test endpoints:
 **Admins:**
 - Admin users log in via the Teacher login and access elevated features within the Teacher dashboard.
 
+**Login as Admin:**
+- Go to Admin Panel: http://localhost:3001/login
+- Email: `telesphore91073@gmail.com`
+- Password: `91073@Tecy`
+- Should redirect to Admin Dashboard
+
 **Login as Teacher:**
-- Email: `teacher@diglearners.rw`
-- Password: `teacher123`
+- Go to: http://localhost:3000/login
+- Email: `uwaberatelesphore@gmail.com`
+- Password: `91073@Tecy`
 - Should redirect to Teacher Dashboard
+
+**Login as Student:**
+- Go to: http://localhost:3000/login?type=student
+- Option 1: Email/Password
+  - Email: `t.uwabera@alustudent.com`
+  - Password: `91073@Tecy`
+- Option 2: Registration Code
+  - Registration Code: `HVS3MV`
+- Should redirect to Student Dashboard
 
 **Register new user:**
 - Fill out the registration form
@@ -1460,10 +1523,16 @@ npm start
 
 ### 3. Test the Login System
 
+#### Admin Login:
+1. Go to `http://localhost:3001/login` (Admin Panel)
+2. Use credentials:
+   - Email: `telesphore91073@gmail.com`
+   - Password: `91073@Tecy`
+
 #### Teacher Login:
 1. Go to `http://localhost:3000/login?type=teacher`
 2. Use credentials:
-   - Email: `telesphore91073@gmail.com`
+   - Email: `uwaberatelesphore@gmail.com`
    - Password: `91073@Tecy`
 
 #### Student Registration by Teacher:
@@ -1474,10 +1543,13 @@ npm start
 
 #### Student Login:
 1. Go to `http://localhost:3000/login?type=student`
-2. Answer the questions:
-   - Name: (the name you registered)
-   - Grade: (the grade you selected)
-   - Registration Code: (the code generated by teacher)
+2. Use one of these methods:
+   - **Method 1 - Email/Password:**
+     - Email: `t.uwabera@alustudent.com`
+     - Password: `91073@Tecy`
+   - **Method 2 - Registration Code:**
+     - Registration Code: `HVS3MV`
+     - (Name and Grade are optional when using registration code)
 
 ### 4. Run Automated Tests
 ```bash

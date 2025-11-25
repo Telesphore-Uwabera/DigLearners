@@ -98,7 +98,7 @@ const Footer = () => {
                 <span className="contact-icon">
                   <Icon name="phone" size={16} />
                 </span>
-                <span>+250 788 123 456</span>
+                <span>+250785043355</span>
               </div>
               <div className="contact-item">
                 <span className="contact-icon">

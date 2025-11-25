@@ -1,47 +1,26 @@
 // Home Page Component - Kid-Friendly Design
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { useLanguage } from '../../contexts/LanguageContext'
 import PublicFooter from '../../components/layout/PublicFooter'
 import Icon from '../../components/icons/Icon'
 
 const Home = () => {
-  const { t, language, changeLanguage, availableLanguages } = useLanguage()
-
   return (
     <div className="home-page">
       <header className="hero-section">
-        <div className="language-selector">
-          <div className="language-dropdown">
-            <label htmlFor="language-select">{t('welcome.chooseLanguage')}:</label>
-            <select 
-              id="language-select"
-              value={language} 
-              onChange={(e) => changeLanguage(e.target.value)}
-              className="language-select"
-            >
-              {availableLanguages.map(lang => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.flag} {lang.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        
         <div className="hero-content">
           <div className="hero-badge">
             <Icon name="achievement" size={24} />
-            <span>{t('welcome.madeByTeachers')}</span>
+            <span>MADE BY TEACHERS</span>
           </div>
-          <h1>{t('welcome.title')}</h1>
-          <p className="hero-subtitle">{t('welcome.subtitle')}</p>
+          <h1>DigLearners</h1>
+          <p className="hero-subtitle">Fun Digital Learning for Kids!</p>
           <p className="hero-description">
-            {t('welcome.description')}
+            Learn digital skills through exciting games, puzzles, and activities! Perfect for young learners with colorful lessons and fun challenges.
           </p>
           <div className="hero-actions">
             <Link to="/enroll" className="btn btn-primary btn-teacher-signup" style={{ cursor: 'pointer' }}>
-              {t('welcome.teacherSignUp')}
+              Teacher, Sign Up for Free
             </Link>
           </div>
         </div>
@@ -67,37 +46,37 @@ const Home = () => {
 
       <section className="features-section">
         <div className="container">
-          <h2>{t('welcome.whyDigLearners')} 🌟</h2>
+          <h2>Why Kids Love DigLearners! 🌟</h2>
           <div className="features-grid">
             <div className="feature-card feature-card-1">
               <div className="feature-icon">🎮</div>
-              <h3>{t('welcome.feature1')}</h3>
-              <p>{t('welcome.feature1Desc')}</p>
+              <h3>Fun Games & Puzzles</h3>
+              <p>Learn while playing exciting games, solving puzzles, and completing fun activities!</p>
             </div>
             <div className="feature-card feature-card-2">
               <div className="feature-icon">🏆</div>
-              <h3>{t('welcome.feature2')}</h3>
-              <p>{t('welcome.feature2Desc')}</p>
+              <h3>Earn Badges & Stars</h3>
+              <p>Get cool badges and stars when you complete lessons and do great work!</p>
             </div>
             <div className="feature-card feature-card-3">
               <div className="feature-icon">🌍</div>
-              <h3>{t('welcome.feature3')}</h3>
-              <p>{t('welcome.feature3Desc')}</p>
+              <h3>Easy to Use</h3>
+              <p>Simple and intuitive interface designed specifically for young learners!</p>
             </div>
             <div className="feature-card feature-card-4">
               <div className="feature-icon">👨‍👩‍👧‍👦</div>
-              <h3>{t('welcome.feature4')}</h3>
-              <p>{t('welcome.feature4Desc')}</p>
+              <h3>Family Fun</h3>
+              <p>Your parents can see how well you're doing and celebrate your achievements!</p>
             </div>
             <div className="feature-card feature-card-5">
               <div className="feature-icon">📱</div>
-              <h3>{t('welcome.feature5')}</h3>
-              <p>{t('welcome.feature5Desc')}</p>
+              <h3>Works Everywhere</h3>
+              <p>Learn at home, at school, or anywhere - even without internet!</p>
             </div>
             <div className="feature-card feature-card-6">
               <div className="feature-icon">🎨</div>
-              <h3>{t('welcome.feature6')}</h3>
-              <p>{t('welcome.feature6Desc')}</p>
+              <h3>Colorful & Fun</h3>
+              <p>Beautiful colors and fun characters make learning exciting and enjoyable!</p>
             </div>
           </div>
         </div>
@@ -107,18 +86,18 @@ const Home = () => {
         <div className="container">
           <div className="cta-badge">
             <Icon name="star" size={20} />
-            <span>{t('welcome.joinTheFun')}</span>
+            <span>JOIN THE FUN!</span>
           </div>
-          <h2>{t('welcome.readyToStart')} 🚀</h2>
-          <p>{t('welcome.joinThousands')}</p>
+          <h2>Ready to Start Your Digital Adventure? 🚀</h2>
+          <p>Join thousands of kids already having fun while learning digital skills!</p>
           <div className="cta-actions">
             <Link to="/login?type=student" className="btn btn-student btn-large" style={{ cursor: 'pointer' }}>
               <span className="login-icon">👨‍🎓</span>
-              {t('welcome.studentLogin')}
+              Student Login
             </Link>
           </div>
           <div className="parent-note">
-            <p>👨‍🏫 <strong>{t('welcome.forParents')}</strong> {t('welcome.parentNote')}</p>
+            <p>👨‍🏫 <strong>For Teachers:</strong> Register your students to help them get started with digital learning!</p>
           </div>
         </div>
       </section>
@@ -142,55 +121,11 @@ const Home = () => {
             min-height: 100vh;
             background: linear-gradient(135deg, #FFB3BA, #B9FBC0);
             font-family: 'Comic Sans MS', cursive, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
           }
 
-          .language-selector {
-            position: absolute;
-            top: 2rem;
-            right: 2rem;
-            z-index: 10;
-          }
-
-          .language-dropdown {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 0.75rem 1rem;
-            border-radius: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            backdrop-filter: blur(10px);
-          }
-
-          .language-dropdown label {
-            color: #2D3748;
-            font-weight: bold;
-            font-size: 0.9rem;
-            white-space: nowrap;
-          }
-
-          .language-select {
-            background: white;
-            border: 2px solid #E2E8F0;
-            border-radius: 15px;
-            padding: 0.5rem 1rem;
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: #2D3748;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            min-width: 120px;
-          }
-
-          .language-select:focus {
-            outline: none;
-            border-color: #FF677D;
-            box-shadow: 0 0 0 3px rgba(255, 103, 125, 0.1);
-          }
-
-          .language-select:hover {
-            border-color: #FF677D;
-          }
 
           /* Hero Section with Kid-Friendly Design */
           .hero-section {
@@ -285,6 +220,10 @@ const Home = () => {
             cursor: pointer;
             position: relative;
             z-index: 10;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 44px;
+            min-width: 44px;
           }
 
           .btn-primary {
@@ -608,74 +547,326 @@ const Home = () => {
             font-size: 1.1rem;
           }
 
-          /* Responsive Design */
+          /* Responsive Design - Mobile First Approach */
+          
+          /* Tablet and below (768px) */
           @media (max-width: 768px) {
-            .language-selector {
-              position: relative;
-              top: auto;
-              right: auto;
-              margin-bottom: 1rem;
-              display: flex;
-              justify-content: center;
-            }
-
-            .language-dropdown {
-              flex-direction: column;
-              gap: 0.5rem;
-              text-align: center;
-            }
 
             .hero-section {
               flex-direction: column;
               text-align: center;
-              padding: 2rem 1rem;
+              padding: 3rem 1rem 2rem;
+              min-height: auto;
+            }
+
+            .hero-content {
+              max-width: 100%;
+              margin-bottom: 2rem;
+            }
+
+            .hero-badge {
+              padding: 0.4rem 0.8rem;
+              font-size: 0.85rem;
+              margin-bottom: 0.75rem;
             }
 
             .hero-content h1 {
               font-size: 2.5rem;
+              margin-bottom: 0.75rem;
+            }
+
+            .hero-subtitle {
+              font-size: 1.4rem;
+              margin-bottom: 0.75rem;
+            }
+
+            .hero-description {
+              font-size: 1rem;
+              line-height: 1.5;
+              margin-bottom: 1.5rem;
+              padding: 0 0.5rem;
             }
 
             .hero-actions {
               justify-content: center;
+              width: 100%;
             }
 
             .btn-teacher-signup {
               width: 100%;
-              max-width: 300px;
+              max-width: 320px;
+              padding: 1rem 1.5rem;
+              font-size: 1rem;
             }
 
             .login-buttons {
               flex-direction: column;
               width: 100%;
-              max-width: 300px;
+              max-width: 320px;
+              gap: 1rem;
             }
 
             .btn-student, .btn-teacher {
               width: 100%;
               min-width: auto;
-            }
-
-            .cta-actions {
-              margin-bottom: 1.5rem;
-            }
-
-            .btn-student.btn-large {
-              width: 100%;
-              max-width: 300px;
-              min-width: auto;
+              padding: 1rem 1.5rem;
             }
 
             .cartoon-characters {
-              width: 300px;
-              height: 300px;
+              width: 250px;
+              height: 250px;
+              margin-top: 1rem;
+            }
+
+            .cartoon-boy, .cartoon-girl {
+              font-size: 3rem;
+            }
+
+            .floating-star, .floating-heart, .floating-book, .floating-computer {
+              font-size: 1.5rem;
+            }
+
+            .features-section {
+              padding: 3rem 1rem;
             }
 
             .features-section h2 {
               font-size: 2rem;
+              margin-bottom: 2rem;
+            }
+
+            .features-grid {
+              grid-template-columns: 1fr;
+              gap: 1.5rem;
+            }
+
+            .feature-card {
+              padding: 1.5rem;
+            }
+
+            .feature-icon {
+              font-size: 3rem;
+            }
+
+            .feature-card h3 {
+              font-size: 1.3rem;
+            }
+
+            .feature-card p {
+              font-size: 1rem;
+            }
+
+            .cta-section {
+              padding: 3rem 1rem;
             }
 
             .cta-section h2 {
               font-size: 2rem;
+              margin-bottom: 0.75rem;
+            }
+
+            .cta-section p {
+              font-size: 1.1rem;
+              margin-bottom: 1.5rem;
+              padding: 0 0.5rem;
+            }
+
+            .cta-actions {
+              margin-bottom: 1.5rem;
+              width: 100%;
+            }
+
+            .btn-student.btn-large {
+              width: 100%;
+              max-width: 320px;
+              min-width: auto;
+              padding: 1.2rem 2rem;
+              font-size: 1.1rem;
+            }
+
+            .parent-note {
+              padding: 1rem 1.5rem;
+              margin: 0 0.5rem;
+            }
+
+            .parent-note p {
+              font-size: 1rem;
+              line-height: 1.5;
+            }
+          }
+
+          /* Small phones (480px and below) */
+          @media (max-width: 480px) {
+
+            .hero-section {
+              padding: 2rem 0.75rem 1.5rem;
+            }
+
+            .hero-badge {
+              padding: 0.35rem 0.7rem;
+              font-size: 0.75rem;
+              margin-bottom: 0.5rem;
+            }
+
+            .hero-content h1 {
+              font-size: 2rem;
+              margin-bottom: 0.5rem;
+            }
+
+            .hero-subtitle {
+              font-size: 1.2rem;
+              margin-bottom: 0.5rem;
+            }
+
+            .hero-description {
+              font-size: 0.9rem;
+              line-height: 1.4;
+              margin-bottom: 1.25rem;
+              padding: 0;
+            }
+
+            .btn-teacher-signup {
+              max-width: 100%;
+              padding: 0.9rem 1.25rem;
+              font-size: 0.95rem;
+            }
+
+            .cartoon-characters {
+              width: 200px;
+              height: 200px;
+            }
+
+            .cartoon-boy, .cartoon-girl {
+              font-size: 2.5rem;
+            }
+
+            .floating-star, .floating-heart, .floating-book, .floating-computer {
+              font-size: 1.25rem;
+            }
+
+            .features-section {
+              padding: 2rem 0.75rem;
+            }
+
+            .features-section h2 {
+              font-size: 1.75rem;
+              margin-bottom: 1.5rem;
+            }
+
+            .features-grid {
+              gap: 1.25rem;
+            }
+
+            .feature-card {
+              padding: 1.25rem;
+            }
+
+            .feature-icon {
+              font-size: 2.5rem;
+              margin-bottom: 0.75rem;
+            }
+
+            .feature-card h3 {
+              font-size: 1.2rem;
+              margin-bottom: 0.75rem;
+            }
+
+            .feature-card p {
+              font-size: 0.95rem;
+              line-height: 1.5;
+            }
+
+            .cta-section {
+              padding: 2.5rem 0.75rem;
+            }
+
+            .cta-badge {
+              padding: 0.4rem 0.8rem;
+              font-size: 0.85rem;
+              margin-bottom: 0.75rem;
+            }
+
+            .cta-section h2 {
+              font-size: 1.75rem;
+              margin-bottom: 0.5rem;
+            }
+
+            .cta-section p {
+              font-size: 1rem;
+              margin-bottom: 1.25rem;
+              padding: 0;
+            }
+
+            .btn-student.btn-large {
+              max-width: 100%;
+              padding: 1.1rem 1.75rem;
+              font-size: 1rem;
+            }
+
+            .parent-note {
+              padding: 0.9rem 1.25rem;
+              margin: 0;
+            }
+
+            .parent-note p {
+              font-size: 0.95rem;
+            }
+          }
+
+          /* Extra small phones (360px and below) */
+          @media (max-width: 360px) {
+            .hero-content h1 {
+              font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+              font-size: 1.1rem;
+            }
+
+            .hero-description {
+              font-size: 0.85rem;
+            }
+
+            .features-section h2 {
+              font-size: 1.5rem;
+            }
+
+            .cta-section h2 {
+              font-size: 1.5rem;
+            }
+
+            .cartoon-characters {
+              width: 180px;
+              height: 180px;
+            }
+
+            .cartoon-boy, .cartoon-girl {
+              font-size: 2rem;
+            }
+          }
+
+          /* Landscape orientation on mobile */
+          @media (max-width: 768px) and (orientation: landscape) {
+            .hero-section {
+              min-height: 100vh;
+              padding: 2rem 1rem;
+            }
+
+            .hero-content h1 {
+              font-size: 2rem;
+            }
+
+            .hero-subtitle {
+              font-size: 1.2rem;
+            }
+
+            .hero-description {
+              font-size: 0.95rem;
+            }
+
+            .cartoon-characters {
+              width: 200px;
+              height: 200px;
             }
           }
         `

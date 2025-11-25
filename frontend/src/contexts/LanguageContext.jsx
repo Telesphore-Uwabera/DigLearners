@@ -911,16 +911,12 @@ const translations = {
 }
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState(() => {
-    return localStorage.getItem('diglearners-language') || 'en'
-  })
-
-  useEffect(() => {
-    localStorage.setItem('diglearners-language', language)
-  }, [language])
+  // Always use English - language switching removed
+  const language = 'en'
 
   const t = (key, params = {}) => {
-    let translation = translations[language]?.[key] || key
+    // Always return English translation
+    let translation = translations['en']?.[key] || key
     
     // Replace parameters in translation
     Object.keys(params).forEach(param => {
@@ -930,17 +926,17 @@ export const LanguageProvider = ({ children }) => {
     return translation
   }
 
-  const changeLanguage = (newLanguage) => {
-    setLanguage(newLanguage)
+  const changeLanguage = () => {
+    // No-op: language switching disabled
+    console.warn('Language switching has been disabled. Only English is available.')
   }
 
   const value = {
-    language,
+    language: 'en',
     t,
     changeLanguage,
     availableLanguages: [
-      { code: 'en', name: 'English', flag: '🇺🇸' },
-      { code: 'rw', name: 'Kinyarwanda', flag: '🇷🇼' }
+      { code: 'en', name: 'English', flag: '🇺🇸' }
     ]
   }
 
