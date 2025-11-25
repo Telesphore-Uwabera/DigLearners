@@ -15,12 +15,19 @@ DigLearners is a web-based platform that enhances foundational digital literacy 
 ## 🌐 Live Deployments
 
 - **Frontend (Netlify)**: [https://diglearners.netlify.app/](https://diglearners.netlify.app/)
+- **Admin Panel (Netlify)**: [Deploy separately - see DEPLOYMENT.md](./DEPLOYMENT.md)
 - **Backend API (Render)**: [https://diglearners.onrender.com/api](https://diglearners.onrender.com/api)
 
-## 🌐 Live Deployments
+## 🚀 Quick Deployment
 
-- **Frontend (Netlify)**: <https://diglearners.netlify.app/>
-- **Backend API (Render)**: <https://diglearners.onrender.com/api>
+For step-by-step deployment instructions:
+- **Quick Guide**: See [README_DEPLOYMENT.md](./README_DEPLOYMENT.md)
+- **Detailed Guide**: See [DEPLOYMENT.md](./DEPLOYMENT.md)
+
+Deploy:
+- **Frontend** → Netlify
+- **Admin Panel** → Netlify (separate site)
+- **Backend + PostgreSQL** → Render
 
 ## 🛠️ Technology Stack
 

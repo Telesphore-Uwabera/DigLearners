@@ -1,10 +1,11 @@
 [build]
-  base = "frontend"
+  base = "admin"
   command = "npm install && npm run build"
-  publish = "dist"
+  publish = "admin/dist"
 
 [build.environment]
-  REACT_APP_API_URL = "https://diglearners.onrender.com/api"
+  NODE_VERSION = "18"
+  VITE_API_URL = "https://diglearners-backend.onrender.com/api"
 
 [[redirects]]
   from = "/*"
