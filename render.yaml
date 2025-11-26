@@ -1,11 +1,12 @@
-services:
+databases:
   # PostgreSQL Database
-  - type: postgres
-    name: diglearners-db
-    plan: free
+  - name: diglearners-db
     databaseName: diglearners
     user: diglearners_user
+    plan: free
+    region: oregon
 
+services:
   # Backend API Service
   - type: web
     name: diglearners-backend
