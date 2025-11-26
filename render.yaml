@@ -46,7 +46,5 @@ services:
         fromDatabase:
           name: diglearners-db
           property: password
-      # CORS_ORIGIN will be set after Netlify deployment
-      # Add your Netlify URLs separated by commas
-      # Example: - key: CORS_ORIGIN
-      #            value: "https://your-frontend.netlify.app,https://your-admin.netlify.app"
+      - key: CORS_ORIGIN
+        value: "https://diglearner.netlify.app,https://diglearneradmin.netlify.app"

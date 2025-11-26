@@ -14,9 +14,9 @@ DigLearners is a web-based platform that enhances foundational digital literacy 
 
 ## 🌐 Live Deployments
 
-- **Frontend (Netlify)**: [https://diglearners.netlify.app/](https://diglearners.netlify.app/)
-- **Admin Panel (Netlify)**: [Deploy separately - see DEPLOYMENT.md](./DEPLOYMENT.md)
-- **Backend API (Render)**: [https://diglearners.onrender.com/api](https://diglearners.onrender.com/api)
+- **Frontend (Netlify)**: [https://diglearner.netlify.app/](https://diglearner.netlify.app/)
+- **Admin Panel (Netlify)**: [https://diglearneradmin.netlify.app/](https://diglearneradmin.netlify.app/)
+- **Backend API (Render)**: [https://diglearners-backend.onrender.com/api](https://diglearners-backend.onrender.com/api)
 
 ## 🚀 Deployment
 
@@ -819,9 +819,9 @@ npm run docker:up
    - Go to Render Dashboard → Your backend service → **"Environment"** tab
    - Add environment variable:
      ```
-     CORS_ORIGIN=https://your-frontend.netlify.app,https://your-admin.netlify.app
+     CORS_ORIGIN=https://diglearner.netlify.app,https://diglearneradmin.netlify.app
      ```
-   - Replace with your actual Netlify URLs (no trailing slashes)
+   - Note: URLs should not have trailing slashes
 
 #### Render Troubleshooting
 
@@ -860,8 +860,9 @@ npm run docker:up
 3. **Environment variable** – In Netlify → Site configuration → Environment variables, set `REACT_APP_API_URL=https://diglearners.onrender.com/api` (overrides the value in `netlify.toml` if needed).
 4. **SPA routing** – `netlify.toml` already defines `/* -> /index.html`, so client-side routing works.
 5. **Deploy** – Trigger “Deploy site”. Future pushes to `main` rebuild the frontend on Netlify while the backend stays on Render.
-6. **Live URL** – Production frontend is available at `https://diglearners.netlify.app/`. Update any references (e.g., `FRONTEND_URL`) to this domain.
-6. **Live URL** – The production frontend is served from <https://diglearners.netlify.app/>.
+6. **Live URLs** – Production applications are available at:
+   - Frontend: `https://diglearner.netlify.app/`
+   - Admin Panel: `https://diglearneradmin.netlify.app/`
 
 ### Environment Variables Reference
 
@@ -876,7 +877,8 @@ Use these mappings when adding entries in Render → **Environment** → **Envir
 | Backend | `DB_SSL` | `true` (Render Postgres requires TLS) |
 | Backend | `JWT_SECRET` | Strong random secret shared between environments |
 | Backend | `EMAIL_USER`, `EMAIL_PASSWORD`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_FROM` | SMTP configuration (optional) |
-| Backend | `FRONTEND_URL` | `https://diglearners.netlify.app` |
+| Backend | `FRONTEND_URL` | `https://diglearner.netlify.app` |
+| Backend | `CORS_ORIGIN` | `https://diglearner.netlify.app,https://diglearneradmin.netlify.app` |
 | Frontend | `REACT_APP_API_URL` | `https://diglearners.onrender.com/api` |
 
 `backend/env.example` includes production-ready samples. Update local `.env` files with your secrets; they are git-ignored.
