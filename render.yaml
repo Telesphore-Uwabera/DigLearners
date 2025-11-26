@@ -1,10 +1,10 @@
 services:
   # PostgreSQL Database
-  - type: pg
+  - type: postgres
     name: diglearners-db
     plan: free
     databaseName: diglearners
-    databaseUser: diglearners_user
+    user: diglearners_user
 
   # Backend API Service
   - type: web
