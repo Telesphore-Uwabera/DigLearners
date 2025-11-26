@@ -8,6 +8,7 @@
     "dev": "nodemon server.js",
     "seed": "node seeders/runSeeder.js",
     "seed:users": "node seeders/addUsers.js",
+    "seed:users:render": "node seed-users-render.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
