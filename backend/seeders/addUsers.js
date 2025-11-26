@@ -1,4 +1,5 @@
 // Safe User Seeder - Adds users without dropping existing data
+require('dotenv').config(); // Load environment variables
 const { User } = require('../models');
 const bcrypt = require('bcryptjs');
 const { sampleData } = require('./sampleData');

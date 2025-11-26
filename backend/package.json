@@ -9,6 +9,8 @@
     "seed": "node seeders/runSeeder.js",
     "seed:users": "node seeders/addUsers.js",
     "seed:users:render": "node seed-users-render.js",
+    "cleanup:users": "node scripts/cleanup-users.js",
+    "cleanup:users:render": "node scripts/cleanup-users-render.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

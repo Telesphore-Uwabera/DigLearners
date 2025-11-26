@@ -202,8 +202,14 @@ Ensure `backend/.env` points to your Render/Postgres instance (see Environment V
 
 ### Seed / Demo Access
 
-- During local development, run `node backend/create-teacher.js --fullName="Demo Teacher" --email=demo.teacher@example.com --password="DemoPass!123" --role=teacher` to create a login.
-- Student accounts are created by teachers via `Teacher Dashboard → Register Student`, which issues a registration code for `/login?type=student`.
+**Production Users:**
+- **Admin**: `telesphore91073@gmail.com` / `91073@Tecy`
+- **Teacher**: `uwaberatelesphore@gmail.com` / `91073@Tecy`
+- **Student**: `t.uwabera@alustudent.com` / `91073@Tecy`
+
+**Local Development:**
+- Use `npm run seed:users` to add sample users to your local database
+- Student accounts can also be created by teachers via `Teacher Dashboard → Register Student`, which issues a registration code for `/login?type=student`
 
 ### Production Build
 
@@ -476,8 +482,17 @@ npm run lint       # Lint code
 ### Database Management
 ```bash
 cd backend
-npm run seed       # Seed initial data
+npm run seed              # Seed initial data (full database reset)
+npm run seed:users        # Add users only (safe, no data loss)
+npm run seed:users:render # Add users to Render PostgreSQL database
+npm run cleanup:users     # Clean up users (keep only specified users - local)
+npm run cleanup:users:render # Clean up users (keep only specified users - Render)
 ```
+
+**Current Production Users:**
+- **Admin**: `telesphore91073@gmail.com` / `91073@Tecy`
+- **Teacher**: `uwaberatelesphore@gmail.com` / `91073@Tecy`
+- **Student**: `t.uwabera@alustudent.com` / `91073@Tecy`
 
 ## API Documentation
 
