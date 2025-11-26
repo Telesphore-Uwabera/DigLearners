@@ -23,11 +23,12 @@ DigLearners is a web-based platform that enhances foundational digital literacy 
 For step-by-step deployment instructions:
 - **Quick Guide**: See [README_DEPLOYMENT.md](./README_DEPLOYMENT.md)
 - **Detailed Guide**: See [DEPLOYMENT.md](./DEPLOYMENT.md)
+- **Render Backend Guide**: See [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md)
 
 Deploy:
 - **Frontend** → Netlify
 - **Admin Panel** → Netlify (separate site)
-- **Backend + PostgreSQL** → Render
+- **Backend + PostgreSQL** → Render (use `render.yaml` for easy setup)
 
 ## 🛠️ Technology Stack
 
