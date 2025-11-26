@@ -49,6 +49,15 @@
   color: white;
 }
 
+.sidebar-logo {
+  height: 35px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+  flex: 1;
+}
+
 .user-info {
   display: flex;
   flex-direction: column;

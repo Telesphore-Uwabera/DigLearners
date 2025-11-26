@@ -28,6 +28,15 @@
   font-weight: 700;
 }
 
+.admin-login-logo {
+  height: 50px;
+  width: auto;
+  max-width: 250px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+
 .admin-login-header p {
   color: #4A5568;
   margin: 0;

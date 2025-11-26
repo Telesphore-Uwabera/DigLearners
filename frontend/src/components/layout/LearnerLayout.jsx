@@ -24,7 +24,11 @@ const LearnerLayout = ({ children }) => {
         <div className="header-top">
           <div className="header-left">
             <Link to="/dashboard" className="app-title-link">
-              <h1 className="app-title">🎮 DigLearners</h1>
+              <img 
+                src="/diglearner.png" 
+                alt="DigLearners" 
+                className="app-logo"
+              />
             </Link>
           </div>
           <div className="header-right">

@@ -38,7 +38,11 @@ const Login = ({ onLogin }) => {
     <div className="admin-login-container">
       <div className="admin-login-card">
         <div className="admin-login-header">
-          <h1>DigLearners Admin</h1>
+          <img 
+            src="/diglearner.png" 
+            alt="DigLearners" 
+            className="admin-login-logo"
+          />
           <p>Administrator Login</p>
         </div>
         

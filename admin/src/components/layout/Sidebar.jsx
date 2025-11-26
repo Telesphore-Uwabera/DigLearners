@@ -60,7 +60,11 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
     <div className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
       <div className="sidebar-header">
         <div className="sidebar-header-top">
-          <h2>DigLearners</h2>
+          <img 
+            src="/diglearner.png" 
+            alt="DigLearners" 
+            className="sidebar-logo"
+          />
           <button 
             className="sidebar-close-btn" 
             onClick={onClose}

@@ -13,7 +13,11 @@ const Home = () => {
             <Icon name="achievement" size={24} />
             <span>MADE BY TEACHERS</span>
           </div>
-          <h1>DigLearners</h1>
+          <img 
+            src="/diglearner.png" 
+            alt="DigLearners" 
+            className="hero-logo"
+          />
           <p className="hero-subtitle">Fun Digital Learning for Kids!</p>
           <p className="hero-description">
             Learn digital skills through exciting games, puzzles, and activities! Perfect for young learners with colorful lessons and fun challenges.
@@ -174,6 +178,16 @@ const Home = () => {
             font-weight: bold;
             margin-bottom: 1rem;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s ease-in-out infinite;
+          }
+
+          .hero-logo {
+            height: 80px;
+            width: auto;
+            max-width: 400px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 1rem;
             animation: bounce 2s ease-in-out infinite;
           }
 
@@ -713,6 +727,12 @@ const Home = () => {
               margin-bottom: 0.5rem;
             }
 
+            .hero-logo {
+              height: 50px;
+              max-width: 250px;
+              margin-bottom: 0.5rem;
+            }
+
             .hero-subtitle {
               font-size: 1.2rem;
               margin-bottom: 0.5rem;
@@ -819,6 +839,11 @@ const Home = () => {
               font-size: 1.75rem;
             }
 
+            .hero-logo {
+              height: 45px;
+              max-width: 220px;
+            }
+
             .hero-subtitle {
               font-size: 1.1rem;
             }
@@ -854,6 +879,11 @@ const Home = () => {
 
             .hero-content h1 {
               font-size: 2rem;
+            }
+
+            .hero-logo {
+              height: 50px;
+              max-width: 250px;
             }
 
             .hero-subtitle {
