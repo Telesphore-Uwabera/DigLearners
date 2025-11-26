@@ -9,11 +9,76 @@ const router = express.Router();
 // Get admin dashboard data
 router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => {
   try {
-    // Simple dashboard data for now
+    // Get basic counts
     const totalUsers = await User.count();
     const totalTeachers = await User.count({ where: { role: 'teacher' } });
     const totalStudents = await User.count({ where: { role: 'learner' } });
+    const totalAdmins = await User.count({ where: { role: 'admin' } });
+    const totalParents = await User.count({ where: { role: 'parent' } });
     const totalLessons = await Lesson.count();
+    const totalClasses = await LearningClass.count();
+    
+    // Calculate user statistics percentages
+    const learnerPercentage = totalUsers > 0 ? Math.round((totalStudents / totalUsers) * 100) : 0;
+    const teacherPercentage = totalUsers > 0 ? Math.round((totalTeachers / totalUsers) * 100) : 0;
+    const parentPercentage = totalUsers > 0 ? Math.round((totalParents / totalUsers) * 100) : 0;
+    const adminPercentage = totalUsers > 0 ? Math.round((totalAdmins / totalUsers) * 100) : 0;
+
+    // Get today's date range
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayEnd = new Date();
+    todayEnd.setHours(23, 59, 59, 999);
+
+    // Get active users today (users who logged in today - simplified: all users for now)
+    const activeUsersToday = totalUsers; // Can be enhanced with login tracking
+
+    // Get platform activity
+    const lessonsCompleted = await Progress.count({
+      where: {
+        isCompleted: true
+      }
+    });
+
+    const badgesAwarded = await UserBadge.count();
+
+    // Get recent users (last 5)
+    const recentUsers = await User.findAll({
+      order: [['createdAt', 'DESC']],
+      limit: 5,
+      attributes: ['id', 'fullName', 'email', 'role', 'createdAt']
+    });
+
+    // Get recent lessons (last 5)
+    const recentLessons = await Lesson.findAll({
+      order: [['createdAt', 'DESC']],
+      limit: 5,
+      attributes: ['id', 'title', 'status', 'createdAt'],
+      include: [{
+        model: User,
+        as: 'teacher',
+        attributes: ['id', 'fullName']
+      }]
+    });
+
+    // Get recent activity (combine recent users and lessons)
+    const recentActivity = [
+      ...recentUsers.slice(0, 3).map(user => ({
+        type: 'user',
+        icon: 'users',
+        message: `New user registered: ${user.fullName} (${user.role})`,
+        time: user.createdAt
+      })),
+      ...recentLessons.slice(0, 2).map(lesson => ({
+        type: 'content',
+        icon: 'book',
+        message: `Content created: New lesson "${lesson.title}"`,
+        time: lesson.createdAt
+      }))
+    ].sort((a, b) => new Date(b.time) - new Date(a.time)).slice(0, 4);
+
+    // Calculate average session time (simplified - can be enhanced with actual session tracking)
+    const avgSessionTime = 28; // Placeholder - would need session tracking
 
     res.json({
       success: true,
@@ -23,11 +88,36 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
           totalTeachers,
           totalStudents,
           totalLessons,
-          totalClasses: 0,
-          activeUsers: totalUsers // Simplified for now
+          totalClasses,
+          activeUsers: totalUsers
         },
-        recentUsers: [],
-        recentLessons: []
+        userStatistics: {
+          learners: { count: totalStudents, percentage: learnerPercentage },
+          teachers: { count: totalTeachers, percentage: teacherPercentage },
+          parents: { count: totalParents, percentage: parentPercentage },
+          admins: { count: totalAdmins, percentage: adminPercentage }
+        },
+        platformActivity: {
+          activeToday: activeUsersToday,
+          lessonsCompleted,
+          badgesAwarded,
+          avgSessionTime
+        },
+        recentUsers: recentUsers.map(u => ({
+          id: u.id,
+          fullName: u.fullName,
+          email: u.email,
+          role: u.role,
+          createdAt: u.createdAt
+        })),
+        recentLessons: recentLessons.map(l => ({
+          id: l.id,
+          title: l.title,
+          status: l.status,
+          teacher: l.teacher ? l.teacher.fullName : 'Unknown',
+          createdAt: l.createdAt
+        })),
+        recentActivity
       }
     });
 
@@ -446,33 +536,43 @@ router.post('/content/:id/publish', authenticateToken, requireTeacher, async (re
 // Get analytics
 router.get('/analytics', authenticateToken, requireTeacher, async (req, res) => {
   try {
-    const { period = 'week' } = req.query;
+    const { period = '30d' } = req.query;
 
     // Calculate date range based on period
     const now = new Date();
     let startDate;
+    let previousStartDate;
     
     switch (period) {
-      case 'week':
+      case '7d':
         startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        previousStartDate = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
         break;
-      case 'month':
+      case '30d':
         startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        previousStartDate = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
         break;
-      case 'year':
-        startDate = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+      case '90d':
+        startDate = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+        previousStartDate = new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000);
         break;
       default:
-        startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        previousStartDate = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
     }
 
+    // Current period data
     const [
       totalUsers,
       newUsers,
+      previousNewUsers,
       totalLessons,
+      newLessons,
+      previousNewLessons,
       publishedLessons,
       totalProgress,
       completedProgress,
+      previousCompletedProgress,
       activeUsers
     ] = await Promise.all([
       User.count(),
@@ -483,7 +583,30 @@ router.get('/analytics', authenticateToken, requireTeacher, async (req, res) => 
           }
         }
       }),
+      User.count({
+        where: {
+          createdAt: {
+            [Op.gte]: previousStartDate,
+            [Op.lt]: startDate
+          }
+        }
+      }),
       Lesson.count(),
+      Lesson.count({
+        where: {
+          createdAt: {
+            [Op.gte]: startDate
+          }
+        }
+      }),
+      Lesson.count({
+        where: {
+          createdAt: {
+            [Op.gte]: previousStartDate,
+            [Op.lt]: startDate
+          }
+        }
+      }),
       Lesson.count({ where: { status: 'published' } }),
       Progress.count({
         where: {
@@ -500,8 +623,30 @@ router.get('/analytics', authenticateToken, requireTeacher, async (req, res) => 
           }
         }
       }),
+      Progress.count({
+        where: {
+          isCompleted: true,
+          createdAt: {
+            [Op.gte]: previousStartDate,
+            [Op.lt]: startDate
+          }
+        }
+      }),
       User.count() // Simplified for now - all users as active
     ]);
+
+    // Calculate percentage changes
+    const userGrowthPercent = previousNewUsers > 0 
+      ? Math.round(((newUsers - previousNewUsers) / previousNewUsers) * 100) 
+      : (newUsers > 0 ? 100 : 0);
+    
+    const lessonGrowthPercent = previousNewLessons > 0 
+      ? Math.round(((newLessons - previousNewLessons) / previousNewLessons) * 100) 
+      : (newLessons > 0 ? 100 : 0);
+    
+    const completionGrowthPercent = previousCompletedProgress > 0 
+      ? Math.round(((completedProgress - previousCompletedProgress) / previousCompletedProgress) * 100) 
+      : (completedProgress > 0 ? 100 : 0);
 
     const completionRate = totalProgress > 0 ? Math.round((completedProgress / totalProgress) * 100) : 0;
 
@@ -513,8 +658,12 @@ router.get('/analytics', authenticateToken, requireTeacher, async (req, res) => 
           newUsers,
           totalLessons,
           publishedLessons,
+          completedLessons: completedProgress,
           completionRate,
-          activeUsers
+          activeUsers,
+          userGrowthPercent,
+          lessonGrowthPercent,
+          completionGrowthPercent
         },
         trends: {
           userGrowth: newUsers,
