@@ -35,12 +35,39 @@ const AdminDashboard = () => {
           totalClasses: 0,
           activeUsers: 0
         },
+        userStatistics: {
+          learners: { count: 0, percentage: 0 },
+          teachers: { count: 0, percentage: 0 },
+          parents: { count: 0, percentage: 0 },
+          admins: { count: 0, percentage: 0 }
+        },
+        platformActivity: {
+          activeToday: 0,
+          lessonsCompleted: 0,
+          badgesAwarded: 0,
+          avgSessionTime: 0
+        },
         recentUsers: [],
-        recentLessons: []
+        recentLessons: [],
+        recentActivity: []
       });
     } finally {
       setLoading(false);
     }
+  };
+
+  // Helper function to format time ago
+  const getTimeAgo = (dateString) => {
+    if (!dateString) return 'Unknown time';
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInSeconds = Math.floor((now - date) / 1000);
+    
+    if (diffInSeconds < 60) return `${diffInSeconds} seconds ago`;
+    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+    if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`;
+    return `${Math.floor(diffInSeconds / 604800)} weeks ago`;
   };
   if (loading) {
     return (
@@ -183,7 +210,7 @@ const AdminDashboard = () => {
             <h3>Reports</h3>
             <p>Generate and view system reports</p>
             <div className="card-stats">
-              <span>5 new reports</span>
+              <span>View reports</span>
             </div>
           </div>
           <div className="card-arrow">→</div>
@@ -198,19 +225,27 @@ const AdminDashboard = () => {
             <div className="stat-list">
               <div className="stat-row">
                 <span className="stat-label">Learners:</span>
-                <span className="stat-value">180 (73%)</span>
+                <span className="stat-value">
+                  {dashboardData?.userStatistics?.learners?.count || 0} ({dashboardData?.userStatistics?.learners?.percentage || 0}%)
+                </span>
               </div>
               <div className="stat-row">
                 <span className="stat-label">Teachers:</span>
-                <span className="stat-value">15 (6%)</span>
+                <span className="stat-value">
+                  {dashboardData?.userStatistics?.teachers?.count || 0} ({dashboardData?.userStatistics?.teachers?.percentage || 0}%)
+                </span>
               </div>
               <div className="stat-row">
                 <span className="stat-label">Parents:</span>
-                <span className="stat-value">45 (18%)</span>
+                <span className="stat-value">
+                  {dashboardData?.userStatistics?.parents?.count || 0} ({dashboardData?.userStatistics?.parents?.percentage || 0}%)
+                </span>
               </div>
               <div className="stat-row">
                 <span className="stat-label">Admins:</span>
-                <span className="stat-value">5 (2%)</span>
+                <span className="stat-value">
+                  {dashboardData?.userStatistics?.admins?.count || 0} ({dashboardData?.userStatistics?.admins?.percentage || 0}%)
+                </span>
               </div>
             </div>
           </div>
@@ -220,19 +255,19 @@ const AdminDashboard = () => {
             <div className="stat-list">
               <div className="stat-row">
                 <span className="stat-label">Active Today:</span>
-                <span className="stat-value">142 users</span>
+                <span className="stat-value">{dashboardData?.platformActivity?.activeToday || 0} users</span>
               </div>
               <div className="stat-row">
                 <span className="stat-label">Lessons Completed:</span>
-                <span className="stat-value">1,248</span>
+                <span className="stat-value">{dashboardData?.platformActivity?.lessonsCompleted?.toLocaleString() || 0}</span>
               </div>
               <div className="stat-row">
                 <span className="stat-label">Badges Awarded:</span>
-                <span className="stat-value">856</span>
+                <span className="stat-value">{dashboardData?.platformActivity?.badgesAwarded?.toLocaleString() || 0}</span>
               </div>
               <div className="stat-row">
                 <span className="stat-label">Avg Session Time:</span>
-                <span className="stat-value">28 minutes</span>
+                <span className="stat-value">{dashboardData?.platformActivity?.avgSessionTime || 0} minutes</span>
               </div>
             </div>
           </div>
@@ -255,12 +290,12 @@ const AdminDashboard = () => {
                 </span>
               </div>
               <div className="stat-row">
-                <span className="stat-label">Storage Used:</span>
-                <span className="stat-value">45% (4.5GB/10GB)</span>
+                <span className="stat-label">Total Users:</span>
+                <span className="stat-value">{dashboardData?.stats?.totalUsers || 0}</span>
               </div>
               <div className="stat-row">
-                <span className="stat-label">Last Backup:</span>
-                <span className="stat-value">2 hours ago</span>
+                <span className="stat-label">Total Lessons:</span>
+                <span className="stat-value">{dashboardData?.stats?.totalLessons || 0}</span>
               </div>
             </div>
           </div>
@@ -270,42 +305,28 @@ const AdminDashboard = () => {
       <div className="recent-activity">
         <h2>Recent System Activity</h2>
         <div className="activity-list">
-          <div className="activity-item">
-            <div className="activity-icon">
-              <Icon name="users" size={20} />
+          {dashboardData?.recentActivity && dashboardData.recentActivity.length > 0 ? (
+            dashboardData.recentActivity.map((activity, index) => {
+              const timeAgo = getTimeAgo(activity.time);
+              return (
+                <div key={index} className="activity-item">
+                  <div className="activity-icon">
+                    <Icon name={activity.icon || 'info'} size={20} />
+                  </div>
+                  <div className="activity-content">
+                    <p><strong>{activity.message}</strong></p>
+                    <span className="activity-time">{timeAgo}</span>
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className="activity-item">
+              <div className="activity-content">
+                <p>No recent activity</p>
+              </div>
             </div>
-            <div className="activity-content">
-              <p><strong>New user registered:</strong> Teacher John Smith</p>
-              <span className="activity-time">30 minutes ago</span>
-            </div>
-          </div>
-          <div className="activity-item">
-            <div className="activity-icon">
-              <Icon name="book" size={20} />
-            </div>
-            <div className="activity-content">
-              <p><strong>Content created:</strong> New lesson "Digital Citizenship"</p>
-              <span className="activity-time">2 hours ago</span>
-            </div>
-          </div>
-          <div className="activity-item">
-            <div className="activity-icon">
-              <Icon name="settings" size={20} />
-            </div>
-            <div className="activity-content">
-              <p><strong>Settings updated:</strong> Email notifications enabled</p>
-              <span className="activity-time">4 hours ago</span>
-            </div>
-          </div>
-          <div className="activity-item">
-            <div className="activity-icon">
-              <Icon name="analytics" size={20} />
-            </div>
-            <div className="activity-content">
-              <p><strong>Report generated:</strong> Monthly platform analytics</p>
-              <span className="activity-time">1 day ago</span>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

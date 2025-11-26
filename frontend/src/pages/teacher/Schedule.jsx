@@ -85,30 +85,8 @@ const Schedule = () => {
         }))
       ];
 
-      const fallbackSchedule = [
-        {
-          id: 'sample-1',
-          title: currentLanguage === 'rw' ? 'Isomo rya Digital Safety' : 'Digital Safety Workshop',
-          type: 'lesson',
-          date: new Date().toISOString(),
-          time: '09:00',
-          status: 'scheduled',
-          description: currentLanguage === 'rw'
-            ? 'Higisha abanyeshuri uko bakoresha ikoranabuhanga neza'
-            : 'Guide students through safe technology practices',
-          class: 'Grade 4',
-          subject: 'Digital Skills',
-          duration: '45 minutes',
-          classroom: 'Virtual Classroom',
-          students: 25,
-          objectives: [
-            'Discuss safe internet habits',
-            'Practice creating strong passwords'
-          ]
-        }
-      ];
-
-      const hydratedSchedule = scheduleItems.length > 0 ? scheduleItems : fallbackSchedule;
+      // Use empty array if no schedule items - don't show fake data
+      const hydratedSchedule = scheduleItems.length > 0 ? scheduleItems : [];
 
       setSchedule(hydratedSchedule);
       if (hydratedSchedule.length > 0) {

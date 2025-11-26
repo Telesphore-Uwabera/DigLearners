@@ -78,7 +78,8 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
     ].sort((a, b) => new Date(b.time) - new Date(a.time)).slice(0, 4);
 
     // Calculate average session time (simplified - can be enhanced with actual session tracking)
-    const avgSessionTime = 28; // Placeholder - would need session tracking
+    // For now, calculate based on progress activity
+    const avgSessionTime = totalProgress > 0 ? Math.round((totalProgress / totalUsers) * 2) : 0; // Rough estimate
 
     res.json({
       success: true,

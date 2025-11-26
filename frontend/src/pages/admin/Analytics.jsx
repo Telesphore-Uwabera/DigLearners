@@ -31,23 +31,15 @@ const Analytics = () => {
     try {
       setLoading(true);
       const response = await adminApiService.getAnalytics(selectedPeriod);
-      if (response.data) {
-        setAnalytics(response.data);
-      } else {
-        // Set fallback data
+      if (response.success && response.data) {
         setAnalytics({
-          overview: {
-            totalUsers: 0,
-            activeUsers: 0,
-            totalLessons: 0,
-            completedLessons: 0,
-            averageEngagement: 0,
-            systemHealth: 'Good'
-          },
-          userEngagement: [],
-          contentPerformance: [],
-          systemMetrics: []
+          overview: response.data.overview,
+          userEngagement: response.data.userEngagement || [],
+          contentPerformance: response.data.contentPerformance || [],
+          systemMetrics: response.data.systemMetrics || []
         });
+      } else {
+        throw new Error('Invalid response format');
       }
     } catch (err) {
       console.error('Error fetching analytics:', err);
@@ -60,7 +52,10 @@ const Analytics = () => {
           totalLessons: 0,
           completedLessons: 0,
           averageEngagement: 0,
-          systemHealth: 'Good'
+          systemHealth: 'Good',
+          userGrowthPercent: 0,
+          lessonGrowthPercent: 0,
+          completionGrowthPercent: 0
         },
         userEngagement: [],
         contentPerformance: [],
@@ -150,10 +145,12 @@ const Analytics = () => {
           <div className="metric-content">
             <div className="metric-number">{(analytics.overview.totalUsers || 0).toLocaleString()}</div>
             <div className="metric-label">Total Users</div>
-            <div className="metric-change positive">
-              <Icon name="arrow-up" size={16} />
-              +12% from last month
-            </div>
+            {analytics.overview?.userGrowthPercent !== undefined && (
+              <div className={`metric-change ${analytics.overview.userGrowthPercent >= 0 ? 'positive' : 'negative'}`}>
+                <Icon name={analytics.overview.userGrowthPercent >= 0 ? "arrow-up" : "arrow-down"} size={16} />
+                {analytics.overview.userGrowthPercent >= 0 ? '+' : ''}{analytics.overview.userGrowthPercent}% from last period
+              </div>
+            )}
           </div>
         </div>
         
@@ -164,10 +161,12 @@ const Analytics = () => {
           <div className="metric-content">
             <div className="metric-number">{(analytics.overview.activeUsers || 0).toLocaleString()}</div>
             <div className="metric-label">Active Users</div>
-            <div className="metric-change positive">
-              <Icon name="arrow-up" size={16} />
-              +8% from last month
-            </div>
+            {analytics.overview?.userGrowthPercent !== undefined && (
+              <div className={`metric-change ${analytics.overview.userGrowthPercent >= 0 ? 'positive' : 'negative'}`}>
+                <Icon name={analytics.overview.userGrowthPercent >= 0 ? "arrow-up" : "arrow-down"} size={16} />
+                {analytics.overview.userGrowthPercent >= 0 ? '+' : ''}{analytics.overview.userGrowthPercent}% from last period
+              </div>
+            )}
           </div>
         </div>
         
@@ -178,10 +177,12 @@ const Analytics = () => {
           <div className="metric-content">
             <div className="metric-number">{analytics.overview?.totalLessons || 0}</div>
             <div className="metric-label">Total Lessons</div>
-            <div className="metric-change positive">
-              <Icon name="arrow-up" size={16} />
-              +3 this month
-            </div>
+            {analytics.overview?.lessonGrowthPercent !== undefined && (
+              <div className={`metric-change ${analytics.overview.lessonGrowthPercent >= 0 ? 'positive' : 'negative'}`}>
+                <Icon name={analytics.overview.lessonGrowthPercent >= 0 ? "arrow-up" : "arrow-down"} size={16} />
+                {analytics.overview.lessonGrowthPercent >= 0 ? '+' : ''}{analytics.overview.lessonGrowthPercent}% from last period
+              </div>
+            )}
           </div>
         </div>
         
@@ -192,10 +193,12 @@ const Analytics = () => {
           <div className="metric-content">
             <div className="metric-number">{(analytics.overview.completedLessons || 0).toLocaleString()}</div>
             <div className="metric-label">Completed Lessons</div>
-            <div className="metric-change positive">
-              <Icon name="arrow-up" size={16} />
-              +15% from last month
-            </div>
+            {analytics.overview?.completionGrowthPercent !== undefined && (
+              <div className={`metric-change ${analytics.overview.completionGrowthPercent >= 0 ? 'positive' : 'negative'}`}>
+                <Icon name={analytics.overview.completionGrowthPercent >= 0 ? "arrow-up" : "arrow-down"} size={16} />
+                {analytics.overview.completionGrowthPercent >= 0 ? '+' : ''}{analytics.overview.completionGrowthPercent}% from last period
+              </div>
+            )}
           </div>
         </div>
       </div>

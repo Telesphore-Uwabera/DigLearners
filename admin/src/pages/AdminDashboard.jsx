@@ -210,7 +210,7 @@ const AdminDashboard = () => {
             <h3>Reports</h3>
             <p>Generate and view system reports</p>
             <div className="card-stats">
-              <span>5 new reports</span>
+              <span>View reports</span>
             </div>
           </div>
           <div className="card-arrow">→</div>
