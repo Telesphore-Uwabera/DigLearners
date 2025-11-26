@@ -290,12 +290,12 @@ const AdminDashboard = () => {
                 </span>
               </div>
               <div className="stat-row">
-                <span className="stat-label">Storage Used:</span>
-                <span className="stat-value">45% (4.5GB/10GB)</span>
+                <span className="stat-label">Total Users:</span>
+                <span className="stat-value">{dashboardData?.stats?.totalUsers || 0}</span>
               </div>
               <div className="stat-row">
-                <span className="stat-label">Last Backup:</span>
-                <span className="stat-value">2 hours ago</span>
+                <span className="stat-label">Total Lessons:</span>
+                <span className="stat-value">{dashboardData?.stats?.totalLessons || 0}</span>
               </div>
             </div>
           </div>
