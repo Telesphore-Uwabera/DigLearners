@@ -94,7 +94,9 @@ After backend is deployed, you can seed the database:
    - **Branch to deploy**: `main`
    - **Base directory**: `frontend`
    - **Build command**: `npm install && npm run build`
-   - **Publish directory**: `frontend/dist`
+   - **Publish directory**: `dist` (relative to base directory)
+
+   **Note**: The `frontend/netlify.toml` file is already configured, so Netlify should auto-detect these settings. If not, set them manually.
 
 5. **Add Environment Variable**:
    - Go to **"Site settings"** → **"Environment variables"**
@@ -121,7 +123,9 @@ After backend is deployed, you can seed the database:
    - **Branch to deploy**: `main`
    - **Base directory**: `admin`
    - **Build command**: `npm install && npm run build`
-   - **Publish directory**: `admin/dist`
+   - **Publish directory**: `dist` (relative to base directory)
+
+   **Note**: The `admin/netlify.toml` file is already configured, so Netlify should auto-detect these settings. If not, set them manually.
 
 4. **Add Environment Variable**:
    - Go to **"Site settings"** → **"Environment variables"**

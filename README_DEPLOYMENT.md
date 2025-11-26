@@ -31,7 +31,7 @@
 4. Settings:
    - Base directory: `frontend`
    - Build command: `npm install && npm run build`
-   - Publish directory: `frontend/dist`
+   - Publish directory: `dist` (auto-detected from `frontend/netlify.toml`)
 5. Add environment variable:
    - `VITE_API_URL` = `https://diglearners-backend.onrender.com/api`
 6. Deploy!
@@ -42,7 +42,7 @@
 2. Same repo, but:
    - Base directory: `admin`
    - Build command: `npm install && npm run build`
-   - Publish directory: `admin/dist`
+   - Publish directory: `dist` (auto-detected from `admin/netlify.toml`)
 3. Same environment variable:
    - `VITE_API_URL` = `https://diglearners-backend.onrender.com/api`
 4. Deploy!
