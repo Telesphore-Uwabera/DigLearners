@@ -1,22 +1,12 @@
 {
-  "name": "diglearners",
-  "version": "1.0.0",
-  "description": "DigLearners - Digital Literacy Platform for Rwandan Primary Schools",
+  "name": "diglearners-root",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "admin",
+    "backend"
+  ],
   "scripts": {
-    "start": "npm run dev",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "cd backend && npm run dev",
-    "dev:frontend": "cd frontend && npm run dev",
-    "dev:admin": "cd admin && npm run dev",
-    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install && cd ../admin && npm install",
-    "start:backend": "cd backend && npm start",
-    "start:frontend": "cd frontend && npm run dev",
-    "start:admin": "cd admin && npm start"
-  },
-  "keywords": ["education", "digital-literacy", "rwanda", "react", "node"],
-  "author": "DigLearners Team",
-  "license": "MIT",
-  "devDependencies": {
-    "concurrently": "^8.2.2"
+    "build": "npm run build --workspace=frontend && npm run build --workspace=admin && node build-script.js"
   }
 }
