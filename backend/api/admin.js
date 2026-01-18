@@ -80,7 +80,9 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
 
     // Calculate average session time (simplified - can be enhanced with actual session tracking)
     // For now, calculate based on progress activity
-    const avgSessionTime = totalProgress > 0 ? Math.round((totalProgress / totalUsers) * 2) : 0; // Rough estimate
+    // Calculate average session time (simplified - can be enhanced with actual session tracking)
+    // For now, calculate based on progress activity
+    const avgSessionTime = (typeof totalProgress !== 'undefined' && totalUsers > 0) ? Math.round((totalProgress / totalUsers) * 2) : 0;
 
     res.json({
       success: true,
@@ -127,7 +129,7 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
     console.error('Error fetching admin dashboard:', error);
     res.status(500).json({
       success: false,
-      error: 'Internal server error fetching dashboard data'
+      error: 'Dashboard Error (v2): Internal server error fetching dashboard data'
     });
   }
 });
