@@ -17,7 +17,7 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
     const totalParents = await User.count({ where: { role: 'parent' } });
     const totalLessons = await Lesson.count();
     const totalClasses = await LearningClass.count();
-    
+
     // Calculate user statistics percentages
     const learnerPercentage = totalUsers > 0 ? Math.round((totalStudents / totalUsers) * 100) : 0;
     const teacherPercentage = totalUsers > 0 ? Math.round((totalTeachers / totalUsers) * 100) : 0;
@@ -40,6 +40,7 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
       }
     });
 
+    const totalProgress = await Progress.count();
     const badgesAwarded = await UserBadge.count();
 
     // Get recent users (last 5)
@@ -135,13 +136,13 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
 router.get('/users', authenticateToken, requireTeacher, async (req, res) => {
   try {
     const { role, search, page = 1, limit = 10 } = req.query;
-    
+
     const whereClause = {};
-    
+
     if (role && role !== 'all') {
       whereClause.role = role;
     }
-    
+
     if (search) {
       whereClause[Op.or] = [
         { fullName: { [Op.like]: `%${search}%` } },
@@ -333,21 +334,21 @@ router.post('/users/:id/toggle-status', authenticateToken, requireTeacher, async
 router.get('/content', authenticateToken, requireTeacher, async (req, res) => {
   try {
     const { status, subject, grade, search, page = 1, limit = 10 } = req.query;
-    
+
     const whereClause = {};
-    
+
     if (status && status !== 'all') {
       whereClause.status = status;
     }
-    
+
     if (subject && subject !== 'all') {
       whereClause.subject = subject;
     }
-    
+
     if (grade && grade !== 'all') {
       whereClause.grade = grade;
     }
-    
+
     if (search) {
       whereClause[Op.or] = [
         { title: { [Op.like]: `%${search}%` } },
@@ -543,7 +544,7 @@ router.get('/analytics', authenticateToken, requireTeacher, async (req, res) => 
     const now = new Date();
     let startDate;
     let previousStartDate;
-    
+
     switch (period) {
       case '7d':
         startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
@@ -637,16 +638,16 @@ router.get('/analytics', authenticateToken, requireTeacher, async (req, res) => 
     ]);
 
     // Calculate percentage changes
-    const userGrowthPercent = previousNewUsers > 0 
-      ? Math.round(((newUsers - previousNewUsers) / previousNewUsers) * 100) 
+    const userGrowthPercent = previousNewUsers > 0
+      ? Math.round(((newUsers - previousNewUsers) / previousNewUsers) * 100)
       : (newUsers > 0 ? 100 : 0);
-    
-    const lessonGrowthPercent = previousNewLessons > 0 
-      ? Math.round(((newLessons - previousNewLessons) / previousNewLessons) * 100) 
+
+    const lessonGrowthPercent = previousNewLessons > 0
+      ? Math.round(((newLessons - previousNewLessons) / previousNewLessons) * 100)
       : (newLessons > 0 ? 100 : 0);
-    
-    const completionGrowthPercent = previousCompletedProgress > 0 
-      ? Math.round(((completedProgress - previousCompletedProgress) / previousCompletedProgress) * 100) 
+
+    const completionGrowthPercent = previousCompletedProgress > 0
+      ? Math.round(((completedProgress - previousCompletedProgress) / previousCompletedProgress) * 100)
       : (completedProgress > 0 ? 100 : 0);
 
     const completionRate = totalProgress > 0 ? Math.round((completedProgress / totalProgress) * 100) : 0;
@@ -731,7 +732,7 @@ router.get('/reports', authenticateToken, requireTeacher, async (req, res) => {
     // Calculate date range
     const now = new Date();
     let startDate;
-    
+
     switch (period) {
       case 'week':
         startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
