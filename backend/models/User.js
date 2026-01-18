@@ -55,7 +55,7 @@ module.exports = (sequelize) => {
       }
     },
     role: {
-      type: DataTypes.ENUM('admin', 'teacher', 'learner'),
+      type: DataTypes.ENUM('admin', 'teacher', 'learner', 'parent'),
       allowNull: false,
       defaultValue: 'learner'
     },
@@ -134,30 +134,30 @@ module.exports = (sequelize) => {
   });
 
   // Instance methods
-  User.prototype.validatePassword = async function(password) {
+  User.prototype.validatePassword = async function (password) {
     return await bcrypt.compare(password, this.passwordHash);
   };
 
-  User.prototype.toJSON = function() {
+  User.prototype.toJSON = function () {
     const values = Object.assign({}, this.get());
     delete values.passwordHash;
     return values;
   };
 
   // Class methods
-  User.findByEmail = async function(email) {
+  User.findByEmail = async function (email) {
     return await this.findOne({ where: { email } });
   };
 
-  User.findByRole = async function(role) {
+  User.findByRole = async function (role) {
     return await this.findAll({ where: { role } });
   };
 
-  User.findByRegistrationCode = async function(registrationCode) {
+  User.findByRegistrationCode = async function (registrationCode) {
     return await this.findOne({ where: { registrationCode } });
   };
 
-  User.generateRegistrationCode = function() {
+  User.generateRegistrationCode = function () {
     // Generate a 6-character alphanumeric code (uppercase letters and numbers)
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let result = '';
@@ -167,7 +167,7 @@ module.exports = (sequelize) => {
     return result;
   };
 
-  User.generateUniqueRegistrationCode = async function() {
+  User.generateUniqueRegistrationCode = async function () {
     let code;
     let isUnique = false;
     let attempts = 0;

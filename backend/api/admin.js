@@ -129,7 +129,7 @@ router.get('/dashboard', authenticateToken, requireTeacher, async (req, res) => 
     console.error('Error fetching admin dashboard:', error);
     res.status(500).json({
       success: false,
-      error: 'Dashboard Error (v2): Internal server error fetching dashboard data'
+      error: 'Internal server error fetching dashboard data'
     });
   }
 });
