@@ -19,10 +19,10 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
     switch (role) {
       case 'admin':
         return adminItems;
-      
+
       case 'teacher':
         return teacherItems;
-      
+
       case 'learner':
         return [
           ...baseItems,
@@ -30,7 +30,7 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
           { path: '/dashboard/games', label: 'My Games' },
           { path: '/dashboard/achievements', label: 'Badges' }
         ];
-      
+
       case 'parent':
         return [
           ...baseItems,
@@ -41,7 +41,7 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
           { path: '/dashboard/communication', label: 'Communication' },
           { path: '/dashboard/reports', label: 'Reports' }
         ];
-      
+
       default:
         return baseItems;
     }
@@ -60,13 +60,13 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
     <div className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
       <div className="sidebar-header">
         <div className="sidebar-header-top">
-          <img 
-            src="/diglearner.png" 
-            alt="DigLearners" 
+          <img
+            src={`${import.meta.env.BASE_URL}diglearner.png`}
+            alt="DigLearners"
             className="sidebar-logo"
           />
-          <button 
-            className="sidebar-close-btn" 
+          <button
+            className="sidebar-close-btn"
             onClick={onClose}
             aria-label="Close menu"
           >
@@ -78,13 +78,13 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
           <span className="user-role">{user?.role?.charAt(0).toUpperCase() + user?.role?.slice(1)}</span>
         </p>
       </div>
-      
+
       <nav className="sidebar-nav">
         <ul>
           {navigationItems.map((item) => (
             <li key={item.path}>
-              <NavLink 
-                to={item.path} 
+              <NavLink
+                to={item.path}
                 className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                 end={item.exact}
                 onClick={handleNavClick}
@@ -95,7 +95,7 @@ const Sidebar = ({ user, onLogout, isOpen, onClose }) => {
           ))}
         </ul>
       </nav>
-      
+
       <div className="sidebar-footer">
         <button onClick={onLogout} className="logout-btn">
           Logout

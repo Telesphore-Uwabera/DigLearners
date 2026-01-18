@@ -8,6 +8,11 @@
   VITE_API_URL = "https://diglearners-backend.onrender.com/api"
 
 [[redirects]]
+  from = "/admin/*"
+  to = "https://diglearneradmin.netlify.app/admin/:splat"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

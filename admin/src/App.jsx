@@ -9,7 +9,7 @@ import Login from '@/pages/Login.jsx'
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
   const { user, isAuthenticated, loading } = useAuth()
-  
+
   const hasToken = typeof window !== 'undefined' && !!localStorage.getItem('authToken')
 
   if (loading) {
@@ -98,6 +98,7 @@ const ProtectedRoute = ({ children }) => {
 function App() {
   return (
     <BrowserRouter
+      basename="/admin"
       future={{
         v7_startTransition: true,
         v7_relativeSplatPath: true
@@ -152,28 +153,28 @@ function AppRoutes() {
   return (
     <Routes>
       {/* Login Route */}
-      <Route 
-        path="/login" 
+      <Route
+        path="/login"
         element={
-          isAuthenticated && user?.role === 'admin' ? 
-            <Navigate to="/dashboard" replace /> : 
+          isAuthenticated && user?.role === 'admin' ?
+            <Navigate to="/dashboard" replace /> :
             <Login onLogin={handleLogin} />
-        } 
+        }
       />
-      
+
       {/* Protected Admin Routes */}
-      <Route 
-        path="/dashboard/*" 
+      <Route
+        path="/dashboard/*"
         element={
           <ProtectedRoute>
             <AdminApp />
           </ProtectedRoute>
-        } 
+        }
       />
 
       {/* Default redirect */}
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      
+
       {/* 404 Route */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>

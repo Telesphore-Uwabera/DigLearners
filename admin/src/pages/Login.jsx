@@ -16,7 +16,7 @@ const Login = ({ onLogin }) => {
 
     try {
       const result = await onLogin({ email, password, loginType: 'teacher' })
-      
+
       if (result?.success) {
         // Check if user is admin
         if (result.user?.role === 'admin') {
@@ -38,14 +38,14 @@ const Login = ({ onLogin }) => {
     <div className="admin-login-container">
       <div className="admin-login-card">
         <div className="admin-login-header">
-          <img 
-            src="/diglearner.png" 
-            alt="DigLearners" 
+          <img
+            src={`${import.meta.env.BASE_URL}diglearner.png`}
+            alt="DigLearners"
             className="admin-login-logo"
           />
           <p>Administrator Login</p>
         </div>
-        
+
         {error && (
           <div className="admin-login-error">
             {error}
@@ -79,8 +79,8 @@ const Login = ({ onLogin }) => {
             />
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             className="admin-login-button"
             disabled={loading}
           >

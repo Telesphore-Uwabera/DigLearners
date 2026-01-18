@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 
 export default defineConfig({
+  base: '/admin/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -12,7 +13,7 @@ export default defineConfig({
     extensions: ['.js', '.jsx', '.json', '.css'],
   },
   server: {
-    port: 3001,
+    port: 3005,
     host: true,
     proxy: {
       '/api': {
